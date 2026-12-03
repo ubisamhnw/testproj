@@ -1,0 +1,38 @@
+schema: spec-driven
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+context: |
+  모노레포: apiserver(Python 3.12, FastAPI, uv, src 레이아웃: apiserver/src/apiserver/) + testui(Vue 3, JavaScript, Vite).
+  testui는 TypeScript를 사용하지 않는다.
+  testui는 /api 경로로만 백엔드와 통신한다 (Vite dev proxy 사용).
+  Python 가상환경은 Python 3.12 기준으로 uv로 만든다 (requires-python은 3.12 계열로 맞춘다).
+  모든 OpenSpec artifact(proposal, specs, design, tasks)는 한국어로 작성한다. 단, spec의 요구사항 키워드 SHALL/MUST, 코드 식별자, 경로, 명령어는 원문 그대로 둔다.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
